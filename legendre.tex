@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Legendre Transforms: Linear and Gaussian Examples}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Throughout, the Legendre transform (convex conjugate) of a function
+$g:\R^d \to \R$ is
+\[
+  g^*(y) = \sup_{p \in \R^d} \big( \langle p, y \rangle - g(p) \big).
+\]
+
+\section{Linear functions}
+
+\subsection{$f(x) = \varepsilon x$}
+
+Let $\varepsilon$ be a constant and $f(x) = \varepsilon x$. Then
+\[
+  f^*(p) = \sup_{x} \big( px - \varepsilon x \big)
+         = \sup_{x} \, (p - \varepsilon)\, x
+         = \begin{cases} 0, & p = \varepsilon, \\ +\infty, & p \neq \varepsilon. \end{cases}
+\]
+Thus $f^*$ is the (convex) indicator function of the single point
+$p = \varepsilon$. The usual recipe $p = f'(x)$ cannot be inverted since
+$f'(x) = \varepsilon$ for all $x$; only the slope $p = \varepsilon$ is
+admissible, and there $px - f(x) = 0$. Transforming back,
+\[
+  f^{**}(x) = \sup_p \big( px - f^*(p) \big) = \varepsilon x,
+\]
+so a line and a point are dual to each other.
+
+\subsection{$f(x) = \varepsilon + x$}
+
+Let $f(x) = \varepsilon + x$ with $\varepsilon$ constant. Then
+\[
+  f^*(p) = \sup_x \big( px - \varepsilon - x \big)
+         = -\varepsilon + \sup_x \, (p - 1)\, x
+         = \begin{cases} -\varepsilon, & p = 1, \\ +\infty, & p \neq 1, \end{cases}
+\]
+and $f^{**}(x) = x + \varepsilon$. This illustrates the general rule
+\[
+  (f + c)^*(p) = f^*(p) - c .
+\]
+
+\section{Log-moment generating function of a shifted random variable}
+
+Let $Z$ be a random vector in $\R^d$, let $\nabla f \in \R^d$ be a fixed
+(deterministic) vector, and define
+\[
+  \ell(p) = \log \E\, e^{\langle Z + \nabla f,\, p \rangle}.
+\]
+
+\subsection{General $Z$ with mean $0$ and variance $\varepsilon$}
+
+Writing $\Lambda_Z(p) = \log \E\, e^{\langle Z, p \rangle}$, which we assume
+finite in a neighbourhood of the origin,
+\[
+  \ell(p) = \langle \nabla f, p \rangle + \Lambda_Z(p).
+\]
+
+\begin{proposition}[Shift rule]
+\[
+  \ell^*(y) = \Lambda_Z^*\big( y - \nabla f \big).
+\]
+\end{proposition}
+
+\begin{proof}
+\[
+  \ell^*(y) = \sup_p \big( \langle p, y \rangle - \langle \nabla f, p \rangle - \Lambda_Z(p) \big)
+            = \sup_p \big( \langle p, y - \nabla f \rangle - \Lambda_Z(p) \big)
+            = \Lambda_Z^*(y - \nabla f). \qedhere
+\]
+\end{proof}
+
+Properties using only the first two moments:
+\begin{itemize}
+  \item By Jensen's inequality $\Lambda_Z(p) \ge \langle \E Z, p \rangle = 0$,
+        and $\Lambda_Z(0) = 0$. Hence $\ell^* \ge 0$ and
+        $\ell^*(\nabla f) = 0$.
+  \item Since $\Lambda_Z(p) = \frac{\varepsilon}{2} |p|^2 + O(|p|^3)$,
+        near $y = \nabla f$,
+        \[
+          \ell^*(y) = \frac{|y - \nabla f|^2}{2\varepsilon} + \text{higher order terms}.
+        \]
+  \item If $Z = \sqrt{\varepsilon}\, W$ with $W$ of unit variance, then
+        \[
+          \ell^*(y) = \Lambda_W^*\!\left( \frac{y - \nabla f}{\sqrt{\varepsilon}} \right).
+        \]
+\end{itemize}
+Beyond this, $\Lambda_Z^*$ depends on all moments of $Z$.
+
+\subsection{Gaussian case: $Z \sim \mathcal{N}(\theta, \varepsilon I)$}
+
+Now $Z + \nabla f \sim \mathcal{N}(\theta + \nabla f, \varepsilon I)$, so
+\[
+  \ell(p) = \langle \theta + \nabla f,\, p \rangle + \frac{\varepsilon}{2} |p|^2 .
+\]
+
+\begin{proposition}
+\[
+  \ell^*(y) = \frac{|y - \theta - \nabla f|^2}{2\varepsilon},
+\]
+with the supremum attained at
+\[
+  p^* = \frac{y - \theta - \nabla f}{\varepsilon}.
+\]
+\end{proposition}
+
+\begin{proof}
+\[
+  \ell^*(y) = \sup_p \Big( \langle p,\, y - \theta - \nabla f \rangle - \frac{\varepsilon}{2} |p|^2 \Big).
+\]
+The objective is strictly concave in $p$; setting its gradient to zero gives
+$y - \theta - \nabla f - \varepsilon p = 0$, i.e.\ $p = p^*$. Substituting,
+\[
+  \ell^*(y) = \frac{|y - \theta - \nabla f|^2}{\varepsilon}
+            - \frac{|y - \theta - \nabla f|^2}{2\varepsilon}
+            = \frac{|y - \theta - \nabla f|^2}{2\varepsilon}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+$\ell^* \ge 0$, with equality only at $y = \theta + \nabla f$, the mean of
+$Z + \nabla f$; the curvature is $1/\varepsilon$. In one dimension this reads
+$(y - \theta - f')^2 / (2\varepsilon)$. For a general covariance matrix
+$\Sigma$ in place of $\varepsilon I$,
+\[
+  \ell^*(y) = \tfrac12 (y - \theta - \nabla f)^{\top} \Sigma^{-1} (y - \theta - \nabla f).
+\]
+\end{remark}
+
+\end{document}
